@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn and Earn Money</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1533521358594737');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1533521358594737&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <!-- Vercel Web Analytics (Static HTML) -->
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <style>
+    :root {
+      --bg: #050a14;
+      --card: rgba(15, 23, 42, 0.92);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --tg: #0088cc;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 136, 204, 0.34), transparent 52%),
+        radial-gradient(circle at 85% 90%, rgba(34, 197, 94, 0.16), transparent 45%),
+        var(--bg);
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px 22px 26px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(14px);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.13);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    .logo-wrap {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #facc15, var(--tg), var(--green));
+      box-shadow: 0 14px 36px rgba(0, 136, 204, 0.38);
+      overflow: hidden;
+    }
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+    .logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+    .headlines {
+      display: grid;
+      gap: 4px;
+      margin: 0 0 22px;
+      padding: 12px 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .headline-main {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+    .headline-sub {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #86efac;
+    }
+    .smart-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 17px 20px;
+      border: 0;
+      border-radius: 16px;
+      background: linear-gradient(95deg, var(--tg), var(--green));
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 16px 36px rgba(0, 136, 204, 0.42);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .smart-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: shine 2.8s infinite;
+    }
+    @keyframes shine {
+      0%, 65% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+    .smart-btn:hover { box-shadow: 0 20px 42px rgba(34, 197, 94, 0.35); }
+    .smart-btn:active { transform: scale(0.97); }
+    .note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge"><span class="dot"></span> Channel Active • Instant Access</div>
+
+    <div class="logo-wrap">
+      <div class="logo-inner">
+        <img
+          id="channelLogo"
+          src="./logo.jpg"
+          alt="JETX Logo"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./jetX%20Logo.jpg';}"
+        />
+      </div>
+    </div>
+
+    <h1>Learn and Earn Money</h1>
+    <p class="sub">Direct Telegram entry — 1 tap mein channel open karo aur latest updates pao.</p>
+
+    <div class="headlines">
+      <p class="headline-main">🚀 Join fast and start earning</p>
+      <p class="headline-sub">🛡️ Trusted platform</p>
+    </div>
+
+    <button id="joinBtn" class="smart-btn" type="button">Join Telegram Channel →</button>
+    <div id="statusNote" class="note">Tap karte hi Telegram app open hoga</div>
+  </main>
+
+  <script>
+    const INVITE_HASH = '+7xYu8Dz0_402OTI1';
+    const TELEGRAM_WEB_URL = `https://t.me/${INVITE_HASH}`;
+    const TELEGRAM_APP_URL = `tg://join?invite=${encodeURIComponent(INVITE_HASH)}`;
+
+    const startTime = Date.now();
+    const sessionId = 's_' + Math.random().toString(36).slice(2, 10);
+    let clickedJoin = false;
+    let sentScroll50 = false;
+    let sentExit = false;
+
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get('utm_source') || 'direct';
+    const utmCampaign = params.get('utm_campaign') || 'none';
+    const fbclid = params.get('fbclid') || '';
+
+    function trackPixel(type, eventName, data = {}, eventId = '') {
+      if (typeof window.fbq !== 'function') return;
+      try {
+        const opts = eventId ? { eventID: eventId } : undefined;
+        if (type === 'custom') {
+          window.fbq('trackCustom', eventName, data, opts);
+        } else {
+          window.fbq('track', eventName, data, opts);
+        }
+      } catch (_) {}
+    }
+
+    const ANALYTICS_WEBHOOK_URL = '';
+
+    function logEvent(action, extra = {}) {
+      const payload = {
+        session_id: sessionId,
+        action,
+        time_on_page_sec: Math.round((Date.now() - startTime) / 1000),
+        utm_source: utmSource,
+        utm_campaign: utmCampaign,
+        has_fbclid: Boolean(fbclid),
+        platform: navigator.platform || 'unknown',
+        user_agent: navigator.userAgent,
+        timestamp: new Date().toISOString(),
+        ...extra
+      };
+      if (!ANALYTICS_WEBHOOK_URL) return;
+      try {
+        navigator.sendBeacon(ANALYTICS_WEBHOOK_URL, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    trackPixel('custom', 'LandingView', { session_id: sessionId, utm_source: utmSource });
+    logEvent('page_view');
+
+    window.addEventListener('scroll', () => {
+      if (sentScroll50) return;
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      const depth = scrollable > 0 ? (window.scrollY + window.innerHeight) / doc.scrollHeight : 1;
+      if (depth >= 0.5 || doc.scrollHeight <= window.innerHeight + 20) {
+        sentScroll50 = true;
+        trackPixel('custom', 'Scroll50', { session_id: sessionId });
+        logEvent('scroll_50');
+      }
+    }, { passive: true });
+
+    document.getElementById('joinBtn').addEventListener('click', () => {
+      clickedJoin = true;
+      const btn = document.getElementById('joinBtn');
+      const note = document.getElementById('statusNote');
+      btn.disabled = true;
+      btn.textContent = 'Opening Telegram...';
+      note.textContent = 'Redirecting to Telegram...';
+
+      const leadEventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      const secSpent = Math.round((Date.now() - startTime) / 1000);
+
+      trackPixel('standard', 'Lead', { content_name: 'Learn and Earn Money', value: 1, currency: 'USD' }, leadEventId);
+      trackPixel('custom', 'TelegramClick', { session_id: sessionId, seconds_before_click: secSpent });
+      logEvent('telegram_click', { seconds_before_click: secSpent });
+
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      if (isAndroid) {
+        const fallbackTimer = setTimeout(() => {
+          window.location.href = TELEGRAM_WEB_URL;
+        }, 700);
+        window.addEventListener('pagehide', () => clearTimeout(fallbackTimer), { once: true });
+        window.location.href = TELEGRAM_APP_URL;
+      } else if (isIOS) {
+        window.location.href = TELEGRAM_WEB_URL;
+      } else {
+        const win = window.open(TELEGRAM_WEB_URL, '_blank', 'noopener,noreferrer');
+        if (!win) window.location.href = TELEGRAM_WEB_URL;
+      }
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = 'Join Telegram Channel →';
+        note.textContent = 'Agar open na ho to dobara tap karein';
+      }, 2200);
+    });
+
+    function handleExit() {
+      if (sentExit) return;
+      sentExit = true;
+      const secSpent = Math.round((Date.now() - startTime) / 1000);
+      if (!clickedJoin) {
+        trackPixel('custom', 'DropOffNoClick', { session_id: sessionId, seconds_spent: secSpent });
+        logEvent('drop_off_no_click', { seconds_spent: secSpent });
+      } else {
+        logEvent('exit_after_click', { seconds_spent: secSpent });
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') handleExit();
+    });
+    window.addEventListener('pagehide', handleExit);
+  </script>
+</body>
+</html>
