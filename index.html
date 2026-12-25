@@ -193,7 +193,7 @@
     </div>
 
     <h1>Learn and Earn Money</h1>
-    <p class="sub">Direct Telegram entry — 1 tap mein channel open karo aur latest updates pao.</p>
+    <p class="sub">Direct Telegram entry — 3 sec mein channel open hoga.</p>
 
     <div class="headlines">
       <p class="headline-main">🚀 Join fast and start earning</p>
@@ -201,18 +201,18 @@
     </div>
 
     <button id="joinBtn" class="smart-btn" type="button">Join Telegram Channel →</button>
-    <div id="statusNote" class="note">Tap karte hi Telegram app open hoga</div>
+    <div id="statusNote" class="note">Opening Telegram in 3s...</div>
   </main>
 
   <script>
     const INVITE_HASH = '+7xYu8Dz0_402OTI1';
     const TELEGRAM_WEB_URL = `https://t.me/${INVITE_HASH}`;
     const TELEGRAM_APP_URL = `tg://join?invite=${encodeURIComponent(INVITE_HASH)}`;
+    const AUTO_REDIRECT_MS = 3000;
 
     const startTime = Date.now();
     const sessionId = 's_' + Math.random().toString(36).slice(2, 10);
-    let clickedJoin = false;
-    let sentScroll50 = false;
+    let triggeredRedirect = false;
     let sentExit = false;
 
     const params = new URLSearchParams(window.location.search);
@@ -253,23 +253,12 @@
       } catch (_) {}
     }
 
-    trackPixel('custom', 'LandingView', { session_id: sessionId, utm_source: utmSource });
-    logEvent('page_view');
+    function goTelegram(source) {
+      if (triggeredRedirect) return;
+      triggeredRedirect = true;
+      clearTimeout(autoTimer);
+      clearInterval(countdownInterval);
 
-    window.addEventListener('scroll', () => {
-      if (sentScroll50) return;
-      const doc = document.documentElement;
-      const scrollable = doc.scrollHeight - window.innerHeight;
-      const depth = scrollable > 0 ? (window.scrollY + window.innerHeight) / doc.scrollHeight : 1;
-      if (depth >= 0.5 || doc.scrollHeight <= window.innerHeight + 20) {
-        sentScroll50 = true;
-        trackPixel('custom', 'Scroll50', { session_id: sessionId });
-        logEvent('scroll_50');
-      }
-    }, { passive: true });
-
-    document.getElementById('joinBtn').addEventListener('click', () => {
-      clickedJoin = true;
       const btn = document.getElementById('joinBtn');
       const note = document.getElementById('statusNote');
       btn.disabled = true;
@@ -279,9 +268,13 @@
       const leadEventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
       const secSpent = Math.round((Date.now() - startTime) / 1000);
 
-      trackPixel('standard', 'Lead', { content_name: 'Learn and Earn Money', value: 1, currency: 'USD' }, leadEventId);
-      trackPixel('custom', 'TelegramClick', { session_id: sessionId, seconds_before_click: secSpent });
-      logEvent('telegram_click', { seconds_before_click: secSpent });
+      // Real button click ke liye TelegramClick; auto-redirect ke liye AutoRedirect
+      trackPixel('standard', 'Lead', { content_name: 'Learn and Earn Money', source, value: 1, currency: 'USD' }, leadEventId);
+      trackPixel('custom', source === 'manual_click' ? 'TelegramClick' : 'AutoRedirect', {
+        session_id: sessionId,
+        seconds_before_redirect: secSpent
+      });
+      logEvent(source === 'manual_click' ? 'telegram_click' : 'auto_redirect', { seconds_before_redirect: secSpent });
 
       const isAndroid = /Android/i.test(navigator.userAgent);
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -304,17 +297,33 @@
         btn.textContent = 'Join Telegram Channel →';
         note.textContent = 'Agar open na ho to dobara tap karein';
       }, 2200);
-    });
+    }
+
+    trackPixel('custom', 'LandingView', { session_id: sessionId, utm_source: utmSource });
+    logEvent('page_view');
+
+    document.getElementById('joinBtn').addEventListener('click', () => goTelegram('manual_click'));
+
+    let secondsLeft = 3;
+    const noteEl = document.getElementById('statusNote');
+    const countdownInterval = setInterval(() => {
+      secondsLeft -= 1;
+      if (secondsLeft > 0 && !triggeredRedirect) {
+        noteEl.textContent = `Opening Telegram in ${secondsLeft}s...`;
+      }
+    }, 1000);
+
+    const autoTimer = setTimeout(() => goTelegram('auto_3s'), AUTO_REDIRECT_MS);
 
     function handleExit() {
       if (sentExit) return;
       sentExit = true;
+      clearTimeout(autoTimer);
+      clearInterval(countdownInterval);
       const secSpent = Math.round((Date.now() - startTime) / 1000);
-      if (!clickedJoin) {
+      if (!triggeredRedirect) {
         trackPixel('custom', 'DropOffNoClick', { session_id: sessionId, seconds_spent: secSpent });
         logEvent('drop_off_no_click', { seconds_spent: secSpent });
-      } else {
-        logEvent('exit_after_click', { seconds_spent: secSpent });
       }
     }
 
