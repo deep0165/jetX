@@ -235,8 +235,9 @@
 
   <script>
     const INVITE_HASH = '+7xYu8Dz0_402OTI1';
+    const INVITE_CODE = INVITE_HASH.replace(/^\+/, '');
     const TELEGRAM_WEB_URL = `https://t.me/${INVITE_HASH}`;
-    const TELEGRAM_APP_URL = `tg://join?invite=${encodeURIComponent(INVITE_HASH)}`;
+    const TELEGRAM_JOINCHAT_URL = `https://t.me/joinchat/${INVITE_CODE}`;
     const AUTO_REDIRECT_MS = 3000;
 
     const startTime = Date.now();
@@ -304,20 +305,20 @@
       });
       logEvent(source === 'manual_click' ? 'telegram_click' : 'auto_redirect', { seconds_before_redirect: secSpent });
 
-      const isAndroid = /Android/i.test(navigator.userAgent);
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-      if (isAndroid) {
-        const fallbackTimer = setTimeout(() => {
-          window.location.href = TELEGRAM_WEB_URL;
-        }, 700);
-        window.addEventListener('pagehide', () => clearTimeout(fallbackTimer), { once: true });
-        window.location.href = TELEGRAM_APP_URL;
-      } else if (isIOS) {
+      if (isIOS) {
         window.location.href = TELEGRAM_WEB_URL;
       } else {
         const win = window.open(TELEGRAM_WEB_URL, '_blank', 'noopener,noreferrer');
-        if (!win) window.location.href = TELEGRAM_WEB_URL;
+        if (!win) {
+          window.location.href = TELEGRAM_WEB_URL;
+        }
+        setTimeout(() => {
+          if (document.visibilityState === 'visible') {
+            window.location.href = TELEGRAM_JOINCHAT_URL;
+          }
+        }, 1600);
       }
 
       setTimeout(() => {
