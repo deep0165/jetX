@@ -52,6 +52,39 @@
         radial-gradient(circle at 85% 90%, rgba(34, 197, 94, 0.16), transparent 45%),
         var(--bg);
     }
+    .top-popup {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      white-space: nowrap;
+      animation: popupDrop 0.35s ease;
+    }
+    .top-popup::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+    @keyframes popupDrop {
+      from { opacity: 0; transform: translate(-50%, -12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
     .card {
       width: 100%;
       max-width: 400px;
@@ -170,14 +203,11 @@
     }
     .smart-btn:hover { box-shadow: 0 20px 42px rgba(34, 197, 94, 0.35); }
     .smart-btn:active { transform: scale(0.97); }
-    .note {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
   </style>
 </head>
 <body>
+  <div id="topPopup" class="top-popup" role="status" aria-live="polite">Opening Telegram in 3s...</div>
+
   <main class="card">
     <div class="badge"><span class="dot"></span> Channel Active • Instant Access</div>
 
@@ -201,7 +231,6 @@
     </div>
 
     <button id="joinBtn" class="smart-btn" type="button">Join Telegram Channel →</button>
-    <div id="statusNote" class="note">Opening Telegram in 3s...</div>
   </main>
 
   <script>
@@ -260,15 +289,14 @@
       clearInterval(countdownInterval);
 
       const btn = document.getElementById('joinBtn');
-      const note = document.getElementById('statusNote');
+      const popup = document.getElementById('topPopup');
       btn.disabled = true;
       btn.textContent = 'Opening Telegram...';
-      note.textContent = 'Redirecting to Telegram...';
+      popup.textContent = 'Redirecting to Telegram...';
 
       const leadEventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
       const secSpent = Math.round((Date.now() - startTime) / 1000);
 
-      // Real button click ke liye TelegramClick; auto-redirect ke liye AutoRedirect
       trackPixel('standard', 'Lead', { content_name: 'Learn and Earn Money', source, value: 1, currency: 'USD' }, leadEventId);
       trackPixel('custom', source === 'manual_click' ? 'TelegramClick' : 'AutoRedirect', {
         session_id: sessionId,
@@ -295,7 +323,7 @@
       setTimeout(() => {
         btn.disabled = false;
         btn.textContent = 'Join Telegram Channel →';
-        note.textContent = 'Agar open na ho to dobara tap karein';
+        popup.textContent = 'Agar open na ho to dobara tap karein';
       }, 2200);
     }
 
@@ -305,11 +333,11 @@
     document.getElementById('joinBtn').addEventListener('click', () => goTelegram('manual_click'));
 
     let secondsLeft = 3;
-    const noteEl = document.getElementById('statusNote');
+    const popupEl = document.getElementById('topPopup');
     const countdownInterval = setInterval(() => {
       secondsLeft -= 1;
       if (secondsLeft > 0 && !triggeredRedirect) {
-        noteEl.textContent = `Opening Telegram in ${secondsLeft}s...`;
+        popupEl.textContent = `Opening Telegram in ${secondsLeft}s...`;
       }
     }, 1000);
 
