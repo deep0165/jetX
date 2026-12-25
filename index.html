@@ -7,7 +7,7 @@
 
   <!-- Meta Pixel Code -->
   <script>
-    const META_PIXEL_ID = 'NEW_PIXEL_ID';
+    const META_PIXEL_ID = '1657959613039514';
 
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -17,12 +17,12 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-
-    if (META_PIXEL_ID && META_PIXEL_ID !== 'NEW_PIXEL_ID') {
-      fbq('init', META_PIXEL_ID);
-      fbq('track', 'PageView');
-    }
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
   </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1657959613039514&ev=PageView&noscript=1"
+  /></noscript>
   <!-- End Meta Pixel Code -->
 
   <!-- Vercel Web Analytics -->
@@ -221,7 +221,7 @@
     const fbclid = params.get('fbclid') || '';
 
     function trackPixel(type, eventName, data = {}, eventId = '') {
-      if (typeof window.fbq !== 'function' || META_PIXEL_ID === 'NEW_PIXEL_ID') return;
+      if (typeof window.fbq !== 'function') return;
       try {
         const opts = eventId ? { eventID: eventId } : undefined;
         if (type === 'custom') {
